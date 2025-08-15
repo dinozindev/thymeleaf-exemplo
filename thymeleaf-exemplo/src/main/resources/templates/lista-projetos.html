@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<title>Lista de Projetos</title>
+</head>
+<body>
+	<h1>Lista de Projetos</h1>
+	<table border="1">
+		<thead>
+		<tr>
+			<th>Nome</th>
+			<th>Cliente</th>
+			<th>Status</th>
+		</tr>
+		</thead>
+		<tbody>
+		<!-- Itera sobre a lista de projetos -->
+			<tr th:each="projeto : ${projetos}">
+				<td th:text="${projeto.nome}"></td> <!-- Acessa variáveis do model (Model) -->
+				<td th:text="${projeto.cliente}"></td> <!-- th:text cria um texto padrão se a variável não existir -->
+				<td th:text="${projeto.status}"></td>
+				<!-- *{var} acessa propriedades de um objeto selecionado -->
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>
